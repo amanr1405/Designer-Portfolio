@@ -1,0 +1,210 @@
+:root {
+  --canvas-width: 1440;
+  --canvas-height: 18827;
+  --accent-yellow: #ffb401;
+  --bg-dark: #010102;
+  --text-dark: #010102;
+  --text-charcoal: #1e1e1e;
+  --playbyte-red: #fa0201;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: #ffffff;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--text-dark);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Responsive Viewport Wrapper */
+.page-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background-color: #ffffff;
+}
+
+.canvas-scaler {
+  position: relative;
+  width: 1440px;
+  height: 18827px;
+  transform-origin: top left;
+}
+
+.portfolio-canvas {
+  position: relative;
+  width: 1440px;
+  height: 18827px;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+/* Local Font Mapping for Gill Sans Ultra Bold */
+@font-face {
+  font-family: 'GillSansUltraBold';
+  src: local('Gill Sans Ultra Bold'), local('GillSans-UltraBold'), local('Gill Sans MT Ultra Bold');
+  font-style: normal;
+  font-weight: 100 900;
+}
+
+/* Font Utilities */
+.font-ultra {
+  font-family: 'GillSansUltraBold', 'Gill Sans Ultra Bold', 'Titan One', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.font-script {
+  font-family: 'Beau Rivage', cursive;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.font-poppins {
+  font-family: 'Poppins', sans-serif;
+  font-style: normal;
+  line-height: normal;
+}
+
+.font-nova {
+  font-family: 'Nova Round', cursive;
+  font-style: normal;
+  line-height: normal;
+}
+
+.font-lilita {
+  font-family: 'Lilita One', cursive;
+  font-style: normal;
+  line-height: normal;
+}
+
+.font-limelight {
+  font-family: 'Limelight', cursive;
+  font-style: normal;
+  line-height: normal;
+}
+
+.font-nico {
+  font-family: 'Nico Moji', 'Orbitron', sans-serif;
+  font-style: normal;
+  line-height: normal;
+}
+
+.font-outfit {
+  font-family: 'Outfit', sans-serif;
+  font-style: normal;
+  line-height: normal;
+}
+
+/* Common Layout Helpers */
+.abs {
+  position: absolute;
+}
+
+.img-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+  pointer-events: none;
+  display: block;
+}
+
+.img-contain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-width: none;
+  pointer-events: none;
+  display: block;
+}
+
+.img-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.no-wrap {
+  white-space: nowrap;
+}
+
+/* Miles Morales & AI Slops Natural Pendulum Swing */
+@keyframes milesSwing {
+  0% {
+    transform: rotate(-2.6deg);
+  }
+  50% {
+    transform: rotate(2.6deg);
+  }
+  100% {
+    transform: rotate(-2.6deg);
+  }
+}
+
+@keyframes aiSlopsDangle {
+  0% {
+    transform: rotate(1.1deg);
+  }
+  50% {
+    transform: rotate(-1.1deg);
+  }
+  100% {
+    transform: rotate(1.1deg);
+  }
+}
+
+.miles-pendulum-group {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 18827px;
+  pointer-events: none;
+  transform-origin: 1106px 3208px;
+  animation: milesSwing 5.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+.ai-slops-dangle {
+  position: absolute;
+  inset: 0;
+  transform-origin: 960px 3740px;
+  animation: aiSlopsDangle 5.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) -0.55s infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miles-pendulum-group,
+  .ai-slops-dangle {
+    animation: none;
+  }
+}
+
